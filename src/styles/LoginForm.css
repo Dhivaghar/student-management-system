@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-login{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+.admin-login-form input{
+    /* width: 400px;
+    height: 20px;
+    padding: 10px;
+    border-radius: 5px; */
+    border: 1px solid #028273;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #028273;
+}
+.admin-login-form input[type=password]{
+    margin-top: 30px;
+}
+.admin-login-form button{
+    width: 400px;
+    height: 40px;
+    background-color: #028273;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+}
+.admin-login-form input:focus{
+    background-color: #028273;
+    color: white;
+    border: none;
+}
+.admin-login-form input:focus::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+.admin-login-form input,
+.admin-login-form button {
+    width: 400px;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+.admin-login-header {
+    text-align: center;
+    font-size: 20px;
+    color: #028273;
+    margin-top: 40px;
+}

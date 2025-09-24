@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.add-student-form form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 20px;
+}
+.add-student-form input{
+    /* width: 400px;
+    height: 20px;
+    padding: 10px;
+    border-radius: 5px; */
+    border: 1px solid #028273;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #028273;
+}
+
+
+
+.add-student-form input[type=password]{
+    margin-top: 30px;
+}
+.add-student-form input[type=submit]{
+    width: 400px;
+    height: 40px;
+    background-color: #028273;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* margin-top: 30px; */
+}
+.add-student-form input:focus{
+    background-color: #028273;
+    color: white;
+    border: none;
+}
+
+.add-student-form input::placeholder {
+    color: #028273;
+    opacity: 1;
+}
+
+.add-student-form input:focus::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+.add-student-form input,
+.add-student-form button,
+.add-student-form select {
+    width: 400px;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+.add-student-container h2 {
+    text-align: center;
+    font-size: 25px;
+    color: #028273;
+    margin-top: 40px;
+}
+
+
+.add-student-form input[type="file"].file-input {
+    padding: 8px 10px;
+    background: white;
+    color: #028273;
+    border: 1px solid #028273;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 400px;
+    height: 40px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+.add-student-form input[type="file"].file-input::file-selector-button {
+    background: #028273;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+
+.add-student-form select {
+    width: 400px;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #028273;
+    color: #028273;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Style the options */
+.add-student-form select option {
+    color: #028273;
+    background: white;
+}
+
+/* Style selected and hovered options (works in Firefox, limited in Chrome/Edge) */
+.add-student-form select option:checked,
+.add-student-form select option:focus,
+.add-student-form select option:hover {
+    color: white;
+    background: #028273;
+}
