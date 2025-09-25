@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
+
 
 const adminLoginStyle = {
     display: "flex",
@@ -37,12 +39,12 @@ const inputStyle = {
     transition: "background 0.2s, color 0.2s"
 };
 
-const inputFocusStyle = {
-    ...inputStyle,
-    backgroundColor: "#028273",
-    color: "white",
-    border: "none"
-};
+// const inputFocusStyle = {
+//     ...inputStyle,
+//     backgroundColor: "#028273",
+//     color: "white",
+//     border: "none"
+// };
 
 const buttonStyle = {
     width: "400px",
@@ -58,6 +60,7 @@ const buttonStyle = {
 };
 
 function LoginForm(props){
+    const { theme } = useTheme();  // get current theme
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -81,43 +84,67 @@ function LoginForm(props){
         }
     };
 
+    const containerStyle = {
+        ...adminLoginStyle,
+        color: theme.text,
+        backgroundColor: theme.background === "#fff" ? "#fff" : "#000", // page bg
+        minHeight: "100vh",
+        paddingTop: "50px"
+    };
+
+    const headerStyle = {
+        ...adminLoginHeaderStyle,
+        color: theme.text
+    };
+
+    const inputDynamicStyle = (isFocused) => ({
+        ...inputStyle,
+        border: `1px solid ${theme.text}`,
+        backgroundColor: isFocused ? "#028273" : theme.background === "#fff" ? "#fff" : "#1e1e1e",
+        color: isFocused ? "#fff" : theme.text
+    });
+
+    const buttonDynamicStyle = {
+        ...buttonStyle,
+        backgroundColor: "#028273",
+        color: "#fff"
+    };
+
     return(
-        <div style={adminLoginStyle}>
-            <div style={adminLoginHeaderStyle}>
+        <div style={containerStyle}>
+            <div style={headerStyle}>
                 <h2>{props.pagehead} Login Page</h2>
             </div>
             <div style={adminLoginFormStyle}>
                 <form onSubmit={handleSubmit}>
                     <input
                         type="text"
-                        name="username"
-                        id="username"
                         placeholder="Username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         required
-                        style={focus.username ? inputFocusStyle : inputStyle}
+                        style={inputDynamicStyle(focus.username)}
                         onFocus={() => setFocus(f => ({ ...f, username: true }))}
                         onBlur={() => setFocus(f => ({ ...f, username: false }))}
                     /><br />
                     <input
                         type="password"
-                        name="password"
-                        id="password"
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        style={focus.password ? inputFocusStyle : inputStyle}
+                        style={inputDynamicStyle(focus.password)}
                         onFocus={() => setFocus(f => ({ ...f, password: true }))}
                         onBlur={() => setFocus(f => ({ ...f, password: false }))}
                     /><br />
-                    <button type="submit" style={buttonStyle}>Login</button>
+                    <button type="submit" style={buttonDynamicStyle}>Login</button>
                 </form>
                 {error && <p style={{ color: "red" }}>{error}</p>}
             </div>
         </div>
     );
 }
+
+
 
 export default LoginForm;
